@@ -367,7 +367,7 @@ updateDB mdb = do
 
   where
     matches : Body -> Bool
-    matches b = maybe True ((b ==) . value) mdb
+    matches b = maybe True (\name => b == (name.value <+> ".toml")) mdb
 
 ||| Extract the name of the latest collection from a directory
 export
